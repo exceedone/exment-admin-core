@@ -54,7 +54,7 @@ class DeleteRequestErrorTest extends TestCase
         $script = DeleteRequestError::script();
 
         $this->assertStringNotContainsString('</script>', $script);
-        $this->assertStringContainsString('<\/script>', $script);
+        $this->assertStringContainsString('\u003C\/script\u003E', $script);
     }
 
     /**
