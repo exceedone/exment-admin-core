@@ -26,6 +26,8 @@ class BatchDelete extends BatchAction
             'cancel'         => trans('admin.cancel'),
         ];
 
+        $deleteError = \ExmentAdminCore\Admin\Actions\DeleteRequestError::script();
+
         return <<<EOT
 
 $('{$this->getElementClass()}').on('click', function() {
@@ -52,7 +54,8 @@ $('{$this->getElementClass()}').on('click', function() {
                         $.pjax.reload('#pjax-container');
 
                         resolve(data);
-                    }
+                    },
+                    {$deleteError}
                 });
             });
         }
