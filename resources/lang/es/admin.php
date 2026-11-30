@@ -87,4 +87,24 @@ return [
     'current_page'          => 'Página actual',
     'selected_rows'         => 'Filas seleccionadas',
     'menu_titles'           => [],
+    'all_methods_if_empty'  => 'Todos los métodos si está vacío',
+    'upload'                => 'Subir',
+    'new_folder'            => 'Nueva carpeta',
+    'time'                  => 'Hora',
+    'size'                  => 'Tamaño',
+    'listbox'               => [
+        'text_total'         => 'Mostrando todos {0}',
+        'text_empty'         => 'Lista vacía',
+        'filtered'           => '{0} / {1}',
+        'filter_clear'       => 'Mostrar todos',
+        'filter_placeholder' => 'Filtrar',
+    ],
+    'grid_items_selected'   => '{n} elementos seleccionados',
+    'prev'                  => 'Anterior',
+    'next'                  => 'Siguiente',
+    'empty'                 => 'Vacío',
+
+    'validation' => [
+        'not_in_option' => 'Se ha seleccionado un valor que no está entre las opciones.',
+    ],
 ];
