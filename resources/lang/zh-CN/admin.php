@@ -102,4 +102,9 @@ return [
     'menu_titles'            => [],
     'prev'                   => '上一步',
     'next'                   => '下一步',
+    'empty'                  => '空',
+
+    'validation' => [
+        'not_in_option' => '选择了不在选项中的值。',
+    ],
 ];

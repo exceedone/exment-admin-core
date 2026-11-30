@@ -101,4 +101,11 @@ return [
     'grid_items_selected' => '{n} 선택한 항목',
 
     'menu_titles' => [],
+    'prev'                   => '이전',
+    'next'                   => '다음',
+    'empty'                  => '비어 있음',
+
+    'validation' => [
+        'not_in_option' => '선택지에 없는 값이 선택되었습니다.',
+    ],
 ];
