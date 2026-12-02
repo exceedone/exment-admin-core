@@ -260,6 +260,8 @@ HTML;
 
         $class = uniqid();
 
+        $deleteError = \ExmentAdminCore\Admin\Actions\DeleteRequestError::script();
+
         $script = <<<SCRIPT
 
 $('.{$class}-delete').unbind('click').click(function() {
@@ -287,7 +289,8 @@ $('.{$class}-delete').unbind('click').click(function() {
                         $.pjax({container:'#pjax-container', url: '{$listUrl}' });
 
                         resolve(data);
-                    }
+                    },
+                    {$deleteError}
                 });
             });
         }
