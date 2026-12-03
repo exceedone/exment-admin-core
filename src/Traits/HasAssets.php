@@ -74,7 +74,6 @@ trait HasAssets
         'vendor/open-admin/font-awesome/css/all.min.css',
         'vendor/open-admin/font-awesome/css/v4-shims.min.css',
         'vendor/open-admin/sweetalert2/dist/sweetalert2.css',
-        'vendor/open-admin/bootstrap5-editable/css/bootstrap-editable.css',
         'vendor/open-admin/nprogress/nprogress.css',
         'vendor/open-admin/sweetalert2/sweetalert2.min.css',
         'vendor/open-admin/toastify-js/toastify.css',
@@ -103,17 +102,15 @@ trait HasAssets
         "vendor/open-admin/open-admin/js/popper.min.js",
         'vendor/open-admin/bootstrap-fileinput/js/fileinput.min.js',
         "vendor/open-admin/bootstrap-fileinput/js/ja.min.js",
-        'vendor/open-admin/AdminLTE/plugins/slimScroll/jquery.slimscroll.min.js',
         'vendor/open-admin/bootstrap-duallistbox/dist/jquery.bootstrap-duallistbox.min.js?v=4.0.2',
         
-        'vendor/open-admin/AdminLTE/dist/js/app.min.js',
+        // the parts of AdminLTE 2's app.js still used (2.0: no slimScroll, no FastClick)
+        'vendor/open-admin/open-admin/js/adminlte2-shim.js',
         'vendor/open-admin/AdminLTE4/js/adminlte.min.js',
         'vendor/open-admin/jquery-pjax/jquery.pjax.js',
         'vendor/open-admin/nprogress/nprogress.js',
         'vendor/open-admin/nestable/jquery.nestable.js',
         'vendor/open-admin/toastr/build/toastr.min.js',
-        'vendor/open-admin/bootstrap5-editable/js/bootstrap-editable.min.js',
-        'vendor/open-admin/open-admin/js/editable-init.js',
         'vendor/open-admin/sweetalert2/dist/sweetalert2.min.js',
 
         'vendor/open-admin/nprogress/nprogress.js',

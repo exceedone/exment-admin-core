@@ -12,13 +12,11 @@
   @endif
 
   <!-- Bootstrap 5.3.3 -->
-  <link rel="stylesheet" href="{{ admin_asset("vendor/open-admin/AdminLTE/bootstrap/css/bootstrap.min.css") }}">
+  <link rel="stylesheet" href="{{ admin_asset("vendor/open-admin/AdminLTE4/css/bootstrap.min.css") }}">
   <!-- Font Awesome -->
   <link rel="stylesheet" href="{{ admin_asset("vendor/open-admin/font-awesome/css/font-awesome.min.css") }}">
   <!-- Theme style -->
   <link rel="stylesheet" href="{{ admin_asset("vendor/open-admin/AdminLTE/dist/css/AdminLTE.min.css") }}">
-  <!-- iCheck -->
-  <link rel="stylesheet" href="{{ admin_asset("vendor/open-admin/AdminLTE/plugins/iCheck/square/blue.css") }}">
 
   <!-- HTML5 Shim and Respond.js IE8 support of HTML5 elements and media queries -->
   <!-- WARNING: Respond.js doesn't work if you view the page via file:// -->
@@ -42,7 +40,7 @@
         @endif
 
         <input type="text" class="form-control" placeholder="{{ trans('admin.username') }}" name="username" value="{{ old('username') }}">
-        <span class="glyphicon glyphicon-envelope form-control-feedback"></span>
+        <span class="fa fa-envelope form-control-feedback"></span>
       </div>
       <div class="form-group has-feedback {!! !$errors->has('password') ?: 'has-error' !!}">
 
@@ -53,12 +51,12 @@
         @endif
 
         <input type="password" class="form-control" placeholder="{{ trans('admin.password') }}" name="password">
-        <span class="glyphicon glyphicon-lock form-control-feedback"></span>
+        <span class="fa fa-lock form-control-feedback"></span>
       </div>
       <div class="row">
-        <div class="col-xs-8">
+        <div class="col-8">
           @if(config('admin.auth.remember'))
-          <div class="checkbox icheck">
+          <div class="checkbox">
             <label>
               <input type="checkbox" name="remember" value="1" {{ old('remember') ? 'checked' : '' }}>
               {{ trans('admin.remember_me') }}
@@ -67,7 +65,7 @@
           @endif
         </div>
         <!-- /.col -->
-        <div class="col-xs-4">
+        <div class="col-4">
           <input type="hidden" name="_token" value="{{ csrf_token() }}">
           <button type="submit" class="btn btn-primary btn-block btn-flat">{{ trans('admin.login') }}</button>
         </div>
@@ -84,16 +82,5 @@
 <script src="{{ admin_asset("vendor/open-admin/AdminLTE/plugins/jQuery/jQuery-3.7.1.min.js")}}"></script>
 <!-- Bootstrap 5.3.3, as the other pages (the css of AdminLTE/bootstrap is 5.3.3 too) -->
 <script src="{{ admin_asset("vendor/open-admin/open-admin/js/bootstrap.bundle.min.js")}}"></script>
-<!-- iCheck -->
-<script src="{{ admin_asset("vendor/open-admin/AdminLTE/plugins/iCheck/icheck.min.js")}}"></script>
-<script>
-  $(function () {
-    $('input').iCheck({
-      checkboxClass: 'icheckbox_square-blue',
-      radioClass: 'iradio_square-blue',
-      increaseArea: '20%' // optional
-    });
-  });
-</script>
 </body>
 </html>
