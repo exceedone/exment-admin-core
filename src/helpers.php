@@ -113,7 +113,7 @@ if (!function_exists('admin_message_value')) {
      *
      * @param string|Htmlable|array<int, string|Htmlable>|null $value
      *
-     * @return string|array<int, string|Htmlable>|null
+     * @return string|array<int, string|Htmlable>|array<int, array<string, string>>|null
      */
     function admin_message_value($value)
     {

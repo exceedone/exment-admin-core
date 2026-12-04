@@ -1114,8 +1114,8 @@ class Form implements Renderable
             }
 
             switch (true) {
+                // (a MorphToMany is a BelongsToMany)
                 case $relation instanceof Relations\BelongsToMany:
-                case $relation instanceof Relations\MorphToMany:
                     if (isset($prepared[$name])) {
                         $relation->sync($prepared[$name]);
                     }
