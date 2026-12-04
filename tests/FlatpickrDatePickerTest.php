@@ -117,6 +117,17 @@ class FlatpickrDatePickerTest extends TestCase
         $this->assertStringNotContainsString('dp.change', $script);
     }
 
+    public function testTheValuesAlreadyThereLimitTheOtherPicker(): void
+    {
+        // a filter shown again after a search has both values: they limit the pickers at once,
+        // not only after a change (exment issue 2530)
+        $script = \ExmentAdminCore\Admin\Form\Field\DatePicker::rangeScript('#a_start', '#a_end', ['dateFormat' => 'Y-m-d'], 'ja');
+        $this->assertStringContainsString('if (start.selectedDates.length) { end.set("minDate", start.selectedDates[0]); }', $script);
+        $this->assertStringContainsString('if (end.selectedDates.length) { start.set("maxDate", end.selectedDates[0]); }', $script);
+        // before the handlers of a change
+        $this->assertLessThan(strpos($script, 'start.config.onChange'), strpos($script, 'start.selectedDates.length'));
+    }
+
     public function testTheGridFiltersUseFlatpickr(): void
     {
         Admin::$script = [];
