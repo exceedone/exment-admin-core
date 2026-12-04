@@ -126,6 +126,13 @@ class DateRange extends Field
             $("{$class['end']}").on("dp.change", function (e) {
                 $('{$class['start']}').data("DateTimePicker").maxDate(e.date);
             });
+            // the values already there (a form being edited) limit the other picker too
+            (function () {
+                var s = $('{$class['start']}').data("DateTimePicker"), e = $('{$class['end']}').data("DateTimePicker");
+                if (!s || !e) { return; }
+                if (s.date()) { e.minDate(s.date()); }
+                if (e.date()) { s.maxDate(e.date()); }
+            })();
 EOT;
 
         return parent::render();

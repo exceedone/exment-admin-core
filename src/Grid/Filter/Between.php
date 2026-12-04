@@ -130,6 +130,13 @@ class Between extends AbstractFilter
             $("#{$this->id['end']}").on("dp.change", function (e) {
                 $('#{$this->id['start']}').data("DateTimePicker").maxDate(e.date);
             });
+            // the values already there (a filter shown again after a search) limit the other picker too
+            (function () {
+                var s = $('#{$this->id['start']}').data("DateTimePicker"), e = $('#{$this->id['end']}').data("DateTimePicker");
+                if (!s || !e) { return; }
+                if (s.date()) { e.minDate(s.date()); }
+                if (e.date()) { s.maxDate(e.date()); }
+            })();
 EOT;
 
         Admin::script($script);
