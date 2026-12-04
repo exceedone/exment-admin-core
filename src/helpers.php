@@ -117,7 +117,54 @@ if (!function_exists('admin_message_value')) {
      */
     function admin_message_value($value)
     {
-        return $value instanceof Htmlable ? [$value] : $value;
+        if (!$value instanceof Htmlable) {
+            return $value;
+        }
+        // a session kept as JSON (the default of Laravel 13: session.serialization "json") keeps
+        // no object: the HTML is kept as ['__html' => ...] and made an HtmlString again when shown
+        if (config('session.serialization', 'php') === 'json') {
+            return [['__html' => (string) $value->toHtml()]];
+        }
+        return [$value];
+    }
+}
+
+if (!function_exists('admin_message_bag')) {
+    /**
+     * A message bag flashed to the session (admin_toastr(), admin_error() ...) as it comes back:
+     * a MessageBag, or its array when the session is kept as JSON (Laravel 13). Null otherwise.
+     *
+     * @param mixed $value
+     *
+     * @return MessageBag|null
+     */
+    function admin_message_bag($value)
+    {
+        if ($value instanceof MessageBag) {
+            return $value;
+        }
+        if (is_array($value)) {
+            return new MessageBag($value);
+        }
+        return null;
+    }
+}
+
+if (!function_exists('admin_message_html')) {
+    /**
+     * A title or message of a message bag to show: an HTML one kept for a JSON session
+     * (['__html' => ...], admin_message_value()) as an HtmlString, the others as they are.
+     *
+     * @param mixed $message
+     *
+     * @return mixed
+     */
+    function admin_message_html($message)
+    {
+        if (is_array($message) && array_key_exists('__html', $message)) {
+            return new \Illuminate\Support\HtmlString((string) $message['__html']);
+        }
+        return $message;
     }
 }
 
