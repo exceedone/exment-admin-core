@@ -1131,8 +1131,8 @@ class Form implements Renderable
                     // save child
                     $relation->save($related);
                     break;
+                // (a MorphTo is a BelongsTo)
                 case $relation instanceof Relations\BelongsTo:
-                case $relation instanceof Relations\MorphTo:
                     $related = $this->model->getRelationValue($name) ?: $relation->getRelated();
 
                     foreach ($prepared[$name] as $column => $value) {
