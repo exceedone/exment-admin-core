@@ -221,7 +221,7 @@ class Grid
      * @param Eloquent $model
      * @param Closure  $builder
      */
-    public function __construct(Eloquent $model, Closure $builder = null)
+    public function __construct(Eloquent $model, ?Closure $builder = null)
     {
         $this->model = new Model($model, $this);
         $this->keyName = $model->getKeyName();
@@ -255,7 +255,7 @@ class Grid
      *
      * @return void
      */
-    public static function init(Closure $callback = null)
+    public static function init(?Closure $callback = null)
     {
         static::$initCallbacks[] = $callback;
     }
@@ -299,7 +299,7 @@ class Grid
      *
      * @return void
      */
-    public static function getDataCallback(Closure $callback = null)
+    public static function getDataCallback(?Closure $callback = null)
     {
         static::$getDataCallbacks[] = $callback;
     }
@@ -794,7 +794,7 @@ class Grid
      *
      * @return Collection<int|string, mixed>|null
      */
-    public function rows(Closure $callable = null)
+    public function rows(?Closure $callable = null)
     {
         if (is_null($callable)) {
             return $this->rows;
