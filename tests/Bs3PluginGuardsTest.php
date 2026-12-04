@@ -46,6 +46,21 @@ class Bs3PluginGuardsTest extends TestCase
         $this->assertStringContainsString('"icons":'.json_encode(Date::PICKER_ICONS), $script);
     }
 
+    public function testBetweenDatetimeLimitsFromTheValuesAlreadyThere(): void
+    {
+        Admin::$script = [];
+
+        (new Between('created_at'))->datetime();
+
+        $script = implode("
+", Admin::$script);
+
+        // a filter shown again after a search has both values: they limit the pickers at once (exment issue 2530)
+        $this->assertStringContainsString('if (s.date()) { e.minDate(s.date()); }', $script);
+        $this->assertStringContainsString('if (e.date()) { s.maxDate(e.date()); }', $script);
+        $this->assertGreaterThan(strpos($script, 'dp.change'), strpos($script, 's.date()'));
+    }
+
     public function testBetweenDatetimeKeepsGivenIcons(): void
     {
         Admin::$script = [];
