@@ -464,7 +464,7 @@ class NestedForm
      * @param int $index
      * @return $this
      */
-    public function fill(array $data = [], $index)
+    public function fill(array $data, $index)
     {
         /* @var Field $field */
         foreach ($this->fields() as $field) {
