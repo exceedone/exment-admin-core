@@ -219,6 +219,8 @@ class Actions extends AbstractDisplayer
             'cancel'         => trans('admin.cancel'),
         ];
 
+        $deleteError = \ExmentAdminCore\Admin\Actions\DeleteRequestError::script();
+
         $script = <<<SCRIPT
 
 $('.{$this->grid->getGridRowName()}-delete').unbind('click').click(function() {
@@ -248,7 +250,8 @@ $('.{$this->grid->getGridRowName()}-delete').unbind('click').click(function() {
                         $.pjax.reload('#pjax-container');
 
                         resolve(data);
-                    }
+                    },
+                    {$deleteError}
                 });
             });
         }
