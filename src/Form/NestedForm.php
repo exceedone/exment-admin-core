@@ -229,7 +229,7 @@ class NestedForm
      *
      * @return $this
      */
-    public function setWidgetForm(WidgetForm $form = null)
+    public function setWidgetForm(?WidgetForm $form = null)
     {
         $this->form = $form;
 
@@ -464,7 +464,7 @@ class NestedForm
      * @param int $index
      * @return $this
      */
-    public function fill(array $data = [], $index)
+    public function fill(array $data, $index)
     {
         /* @var Field $field */
         foreach ($this->fields() as $field) {
