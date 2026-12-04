@@ -1113,8 +1113,7 @@ class Form implements Renderable
             }
 
             switch (true) {
-                case $relation instanceof Relations\BelongsToMany:
-                case $relation instanceof Relations\MorphToMany:
+                case $relation instanceof Relations\BelongsToMany: // MorphToMany too (it extends it)
                     if (isset($prepared[$name])) {
                         $relation->sync($prepared[$name]);
                     }
@@ -1130,8 +1129,7 @@ class Form implements Renderable
                     // save child
                     $relation->save($related);
                     break;
-                case $relation instanceof Relations\BelongsTo:
-                case $relation instanceof Relations\MorphTo:
+                case $relation instanceof Relations\BelongsTo: // MorphTo too (it extends it)
                     $related = $this->model->getRelationValue($name) ?: $relation->getRelated();
 
                     foreach ($prepared[$name] as $column => $value) {
