@@ -65,6 +65,54 @@ class AdminMessagesTest extends TestCase
         $this->assertStringContainsString('<b>bold</b>', $this->alerts());
     }
 
+    /**
+     * A session kept as JSON (Laravel 13's skeleton): the message bag goes through json_encode()
+     * and json_decode() between the request that writes it and the one that shows it.
+     */
+    private function throughJson(string $key): void
+    {
+        session()->put($key, json_decode((string) json_encode(session()->get($key)), true));
+    }
+
+    public function testHtmlableIsKeptWhenTheSessionIsJson(): void
+    {
+        config(['session.serialization' => 'json']);
+        admin_error('Title', new HtmlString('a <b>bold</b> word'));
+        $this->throughJson('error');
+
+        $this->assertStringContainsString('a <b>bold</b> word', $this->alerts());
+    }
+
+    public function testHtmlableInAnArrayIsKeptWhenTheSessionIsJson(): void
+    {
+        config(['session.serialization' => 'json']);
+        // the form of exment's admin_html_message(): an HtmlString in an array of one
+        admin_warning('Title', [new HtmlString('<b>bold</b> in an array')]);
+        $this->throughJson('warning');
+
+        $this->assertStringContainsString('<b>bold</b> in an array', $this->alerts());
+    }
+
+    public function testToastrHtmlableInAnArrayIsKeptWhenTheSessionIsJson(): void
+    {
+        config(['session.serialization' => 'json']);
+        admin_toastr([new HtmlString('<b>saved</b>')]);
+        $this->throughJson('toastr');
+
+        $this->assertStringContainsString($this->jsonText('<b>saved</b>'), $this->toastr());
+    }
+
+    public function testPlainTextInAnArrayStaysTextWhenTheSessionIsJson(): void
+    {
+        config(['session.serialization' => 'json']);
+        admin_info('Title', ['a <b>bold</b> word']);
+        $this->throughJson('info');
+
+        $html = $this->alerts();
+        $this->assertStringContainsString('a &lt;b&gt;bold&lt;/b&gt; word', $html);
+        $this->assertStringNotContainsString('<b>bold</b>', $html);
+    }
+
     public function testHtmlableTitleIsShownAsHtml(): void
     {
         admin_success(new HtmlString('<i>done</i>'), 'text');

@@ -117,12 +117,24 @@ if (!function_exists('admin_message_value')) {
      */
     function admin_message_value($value)
     {
+        // a session kept as JSON (the default of Laravel 13: session.serialization "json") keeps
+        // no object: the HTML is kept as ['__html' => ...] and made an HtmlString again when shown
+        $json = config('session.serialization', 'php') === 'json';
+        if (is_array($value)) {
+            // an array of messages, e.g. [new HtmlString(...)] from a package that also supports
+            // the versions of before: each Htmlable in it kept the same way (with JSON an object
+            // in it would be kept as an empty array, and the message lost)
+            if (!$json) {
+                return $value;
+            }
+            return array_map(function ($item) {
+                return $item instanceof Htmlable ? ['__html' => (string) $item->toHtml()] : $item;
+            }, $value);
+        }
         if (!$value instanceof Htmlable) {
             return $value;
         }
-        // a session kept as JSON (the default of Laravel 13: session.serialization "json") keeps
-        // no object: the HTML is kept as ['__html' => ...] and made an HtmlString again when shown
-        if (config('session.serialization', 'php') === 'json') {
+        if ($json) {
             return [['__html' => (string) $value->toHtml()]];
         }
         return [$value];
