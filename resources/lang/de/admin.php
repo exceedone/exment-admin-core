@@ -104,4 +104,9 @@ return [
     'prev'                   => 'Vorherige',
     'next'                   => 'Nächste',
     'quick_create'           => 'Schnellerstellung',
+    'empty'                  => 'Leer',
+
+    'validation' => [
+        'not_in_option' => 'Es wurde ein Wert ausgewählt, der nicht in der Auswahl enthalten ist.',
+    ],
 ];

@@ -254,6 +254,8 @@ HTML;
 
         $class = uniqid();
 
+        $deleteError = \ExmentAdminCore\Admin\Actions\DeleteRequestError::script();
+
         $script = <<<SCRIPT
 
 $('.{$class}-delete').unbind('click').click(function() {
@@ -281,7 +283,8 @@ $('.{$class}-delete').unbind('click').click(function() {
                         window.location.href = '{$listUrl}';
 
                         resolve(data);
-                    }
+                    },
+                    {$deleteError}
                 });
             });
         }
