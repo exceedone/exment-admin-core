@@ -18,6 +18,14 @@ class Checkbox extends MultipleSelect
     protected $canCheckAll = false;
 
     /**
+     * Native check boxes: Select::render() must not set up select2 on them (with an empty
+     * script it did, and the check boxes were hidden behind empty select2 boxes).
+     *
+     * @var bool
+     */
+    protected $useSelect2 = false;
+
+    /**
      * @var array<string>
      */
     protected static $css = [];
