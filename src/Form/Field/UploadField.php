@@ -155,6 +155,7 @@ trait UploadField
             'overwriteInitial'     => false,
             'initialPreviewAsData' => true,
             'browseLabel'          => trans('admin.browse'),
+            'msgPlaceholder'       => trans('admin.choose_file'),
             'cancelLabel'          => trans('admin.cancel'),
             'showRemove'           => false,
             'showUpload'           => false,
