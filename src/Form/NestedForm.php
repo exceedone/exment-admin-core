@@ -461,13 +461,11 @@ class NestedForm
      * Fill data to all fields in form.
      *
      * @param array<mixed> $data
-     * @param int|null $index null: the index the form was built with (Field\Table fills with the data only)
+     * @param int $index
      * @return $this
      */
-    public function fill(array $data, $index = null)
+    public function fill(array $data, $index)
     {
-        $index = $index ?? $this->index;
-
         /* @var Field $field */
         foreach ($this->fields() as $field) {
             $field->setIndex($index);
