@@ -188,6 +188,9 @@ trait UploadField
             'overwriteInitial'     => false,
             'initialPreviewAsData' => true,
             'browseLabel'          => trans('admin.browse'),
+            // the placeholder of the locale files of bootstrap-fileinput is in English
+            // (ja: "Select {files} ..."); an image field sets its own
+            'msgPlaceholder'       => trans('admin.choose_file'),
             'cancelLabel'          => trans('admin.cancel'),
             'showRemove'           => false,
             'showUpload'           => false,
