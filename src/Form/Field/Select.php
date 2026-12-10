@@ -14,6 +14,14 @@ use ExmentAdminCore\Admin\Facades\Admin;
 class Select extends Field
 {
     use CanCascadeFields;
+
+    /**
+     * Whether render() sets up select2 on the element. The check boxes (Checkbox and the
+     * fields that extend it) are native inputs and set it to false.
+     *
+     * @var bool
+     */
+    protected $useSelect2 = true;
     /**
      * @var array<string>
      */
@@ -650,7 +658,7 @@ EOT;
         $configs = json_encode($configs);
         $configs = substr($configs, 1, strlen($configs) - 2);
 
-        if (empty($this->script)) {
+        if ($this->useSelect2 && empty($this->script)) {
             $dropdownParent = $this->asModal ? '$("' . static::$modalSelectorName . ' .modal-dialog")' : 'null';
             $this->script = "$(\"{$this->getElementClassSelector()}\").not('.admin-added-select2').select2({
                 dropdownParent: $dropdownParent,
@@ -658,7 +666,7 @@ EOT;
             }).addClass('admin-added-select2');";
         }
 
-        if($this->escapeMarkup){
+        if ($this->useSelect2 && $this->escapeMarkup) {
             $this->script .= "$(\"{$this->getElementClassSelector()}\").select2({
                 escapeMarkup: function(markup) {
                     return markup;
