@@ -132,7 +132,8 @@ class DatePicker
     }
 
     /**
-     * Two pickers, a start and an end: the end cannot be before the start.
+     * Two pickers, a start and an end: the end cannot be before the start, from the values the
+     * inputs already have as well as after a change.
      *
      * @param array<string, mixed> $config flatpickr options
      */
@@ -142,6 +143,10 @@ class DatePicker
             . static::body($startSelector, $config, $locale, 'start')
             . static::body($endSelector, $config, $locale, 'end')
             . 'if (!start || !end) { return; }'
+            // the values already there (a filter shown again after a search, a form being edited)
+            // limit the other picker too, not only a change
+            . 'if (start.selectedDates.length) { end.set("minDate", start.selectedDates[0]); }'
+            . 'if (end.selectedDates.length) { start.set("maxDate", end.selectedDates[0]); }'
             . 'start.config.onChange.push(function (dates, text) { end.set("minDate", text || null); });'
             . 'end.config.onChange.push(function (dates, text) { start.set("maxDate", text || null); });'
             . '})();';
