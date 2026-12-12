@@ -119,7 +119,7 @@ class Between extends AbstractFilter
 
         // flatpickr (2.0): the end cannot be before the start, and the start not after the end
         $config = DatePicker::options($options, $options['format']);
-        $script = DatePicker::rangeScript('#' . $this->id['start'], '#' . $this->id['end'], $config, $options['locale']);
+        $script = DatePicker::rangeScript(admin_id_selector($this->id['start']), admin_id_selector($this->id['end']), $config, $options['locale']);
 
         Admin::script($script);
     }

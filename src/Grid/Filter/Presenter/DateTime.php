@@ -49,7 +49,7 @@ class DateTime extends Presenter
     {
         // flatpickr (2.0)
         $config = DatePicker::options($this->options, $this->format);
-        $script = DatePicker::script('#' . $this->filter->getId(), $config, strval($this->options['locale']));
+        $script = DatePicker::script(admin_id_selector($this->filter->getId()), $config, strval($this->options['locale']));
 
         Admin::script($script);
     }

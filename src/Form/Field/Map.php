@@ -85,12 +85,17 @@ class Map extends Field
 
     public function useOpenstreetmap()
     {
+        // [id="..."]: "#id" is not a valid selector when the id starts with a digit
+        $flags = JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_APOS;
+        $latSelector = json_encode(admin_id_selector($this->name['lat']), $flags);
+        $lngSelector = json_encode(admin_id_selector($this->name['lng']), $flags);
+
         $this->script = <<<JS
         (function() {
             function initOpenstreetMap(name) {
 
-                var lat = document.querySelector('#{$this->name['lat']}');
-                var lng = document.querySelector('#{$this->name['lng']}');
+                var lat = document.querySelector({$latSelector});
+                var lng = document.querySelector({$lngSelector});
 
                 console.log(lat.value);
                 console.log(lng.value);
