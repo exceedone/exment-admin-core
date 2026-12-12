@@ -728,3 +728,30 @@ if (!function_exists('admin_get_route')) {
         return config('admin.route.prefix').'.'.$name;
     }
 }
+
+if (!function_exists('admin_id_selector')) {
+    /**
+     * A CSS selector that finds an element by its id: [id="..."], not #...
+     *
+     * "#id" is not a valid selector when the id starts with a digit (the filters given a closure
+     * get an md5 id, e.g. "47cbbfc5..._start"), and document.querySelector() throws on it.
+     * jQuery's $('#id') did not, as it looks the id up with getElementById.
+     *
+     * @param string $id
+     *
+     * @return string
+     */
+    function admin_id_selector($id): string
+    {
+        // a CSS string: the backslash and the quote are escaped, a line break is "\a "
+        $escaped = strtr(strval($id), [
+            '\\' => '\\\\',
+            '"' => '\\"',
+            "\r" => '\\d ',
+            "\n" => '\\a ',
+            "\f" => '\\c ',
+        ]);
+
+        return '[id="'.$escaped.'"]';
+    }
+}
