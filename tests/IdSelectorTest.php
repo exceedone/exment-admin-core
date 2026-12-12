@@ -14,7 +14,7 @@ class IdSelectorTest extends TestCase
 {
     private const DIGIT_ID = '47cbbfc5d0b3b8c2f6a2f4b5e1c7d9a0';
 
-    protected function setUp(): void
+    public function setUp(): void
     {
         parent::setUp();
         Admin::$script = [];
