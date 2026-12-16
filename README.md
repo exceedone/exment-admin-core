@@ -1,3 +1,7 @@
+> **This branch (`2.x`) is not released.**
+> Exment 7.3 uses the `2.1.x` releases of this package (`exceedone/exment-admin-core` `^2.1.1`), which are tagged on the branch `master`. Fixes for Exment 7.3 go to `master`. Exment 8.0 uses the `3.x` branch (`^3.0`).
+> The changes that exist only on this branch (date pickers on flatpickr, native check boxes, the AdminLTE 2 shim, removed old plugins) are part of the `3.x` line; no `2.x.y` version is tagged from here. The branch is kept for reference.
+
 <p align="center">
   <a href="https://github.com/exceedone/exment-admin-core">
     <img src="https://open-admin.org/gfx/logo.png" alt="exment-admin-core" style="height:200px;background:transparent;">
