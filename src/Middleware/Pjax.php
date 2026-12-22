@@ -66,11 +66,16 @@ class Pjax
      *
      * @param \Illuminate\Http\Response $response
      *
-     * @return \Illuminate\Http\RedirectResponse
+     * @return \Illuminate\Http\RedirectResponse|Response
      */
     protected function handleErrorResponse(Response $response)
     {
-        $exception = $response->exception;
+        // a response that is not successful without an exception (a page that answers 404 or 403 itself, as the page
+        // of a feature that is turned off): sent as it is; the pjax request then loads the whole page and shows it
+        $exception = $response->exception ?? null;
+        if (!$exception instanceof \Throwable) {
+            return $response;
+        }
 
         $error = new MessageBag([
             'type'    => get_class($exception),

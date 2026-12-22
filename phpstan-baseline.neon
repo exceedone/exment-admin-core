@@ -3751,7 +3751,7 @@ parameters:
 			path: src/Grid/Linker.php
 
 		-
-			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\BelongsTo&Illuminate\\Database\\Eloquent\\Relations\\Relation\<Illuminate\\Database\\Eloquent\\Model\>\:\:getForeignKey\(\)\.$#'
+			message: '#^Call to an undefined method Illuminate\\Database\\Eloquent\\Relations\\BelongsTo(\<Illuminate\\Database\\Eloquent\\Model, Illuminate\\Database\\Eloquent\\Model\>)?&Illuminate\\Database\\Eloquent\\Relations\\Relation\<Illuminate\\Database\\Eloquent\\Model\>\:\:getForeignKey\(\)\.$#'
 			identifier: method.notFound
 			count: 1
 			path: src/Grid/Model.php
@@ -4129,7 +4129,7 @@ parameters:
 			path: src/Middleware/LogOperation.php
 
 		-
-			message: '#^Parameter \#1 \$messages of class Illuminate\\Support\\MessageBag constructor expects array\<string, array\<string\>\|Illuminate\\Contracts\\Support\\Arrayable\|string\>, array\<string, int\|string\|false\> given\.$#'
+			message: '#^Parameter \#1 \$messages of class Illuminate\\Support\\MessageBag constructor expects array\<string, array\<string\>\|Illuminate\\Contracts\\Support\\Arrayable\|string\>, array\<string, int\|string(\|false)?\> given\.$#'
 			identifier: argument.type
 			count: 1
 			path: src/Middleware/Pjax.php
