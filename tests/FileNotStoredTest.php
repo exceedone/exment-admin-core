@@ -3,6 +3,7 @@
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\ViewErrorBag;
 use League\Flysystem\Config;
@@ -133,6 +134,36 @@ class FileNotStoredTest extends TestCase
             $this->assertSame($before->{$column}, $after->{$column});
             $this->assertSame("the content of {$column}-before.txt", Storage::disk('admin')->get($after->{$column}), $column);
         }
+    }
+
+    /**
+     * A field used outside a transaction: the original goes at once. Inside one it goes with the commit, not with a rollback.
+     */
+    public function testTheOriginalGoesAtOnceWithoutATransaction(): void
+    {
+        $disk = Storage::disk('admin');
+        $upload = function (string $name) use ($disk) {
+            $disk->put('before.txt', 'before');
+            $field = new \ExmentAdminCore\Admin\Form\Field\File('file1', ['File1']);
+            $field->setOriginal(['file1' => 'before.txt']);
+
+            return $field->prepare($this->files(['file1' => $name])['file1']);
+        };
+
+        $this->assertSame(0, DB::transactionLevel());
+        $this->assertTrue($disk->exists($upload('one.txt')));
+        $this->assertFalse($disk->exists('before.txt'));
+
+        DB::beginTransaction();
+        $upload('two.txt');
+        $this->assertTrue($disk->exists('before.txt'), 'before the commit');
+        DB::rollBack();
+        $this->assertTrue($disk->exists('before.txt'), 'taken back');
+
+        DB::beginTransaction();
+        $upload('three.txt');
+        DB::commit();
+        $this->assertFalse($disk->exists('before.txt'), 'after the commit');
     }
 
     public function testANewRecordIsNotMadeWithoutItsFile(): void
