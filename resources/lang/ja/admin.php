@@ -56,6 +56,7 @@ return [
     'login_successful'      => 'ログインしました！',
     'choose'                => '選択',
     'choose_file'           => 'ファイルを選択',
+    'file_not_stored'       => '「:name」のファイルを保管できなかったため、保存していません。ファイルを選びなおして、もう一度保存してください。',
     'choose_image'          => '画像を選択',
     'more'                  => '続き',
     'deny'                  => '権限がありません。',
