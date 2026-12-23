@@ -53,6 +53,28 @@ class ChosenOptionTest extends TestCase
         $this->assertSame([], $this->chosen(MultipleSelect::class, $options, [null]));
         $this->assertSame([], $this->chosen(MultipleSelect::class, $options, ['']));
         $this->assertSame([], $this->chosen(Checkbox::class, $options, [null]));
+
+        // nor an option that is the number zero in another way of writing
+        foreach ([null, ''] as $empty) {
+            $this->assertSame([], $this->chosen(Select::class, ['00' => 'None', '0.0' => 'Zero'], $empty));
+        }
+    }
+
+    /**
+     * Zero in every form a value has it: only what is zero chooses an option that is zero, and the exact text goes first.
+     */
+    public function testWhatIsZeroChoosesZero(): void
+    {
+        foreach (['0' => ['0'], '00' => ['00'], '0.0' => ['0', '00']] as $value => $expected) {
+            $this->assertSame($expected, Select::chosenOptions([['0' => 'a', '00' => 'b', '1' => 'c']], (string) $value));
+        }
+        foreach (['0', 0, false, '00', 0.0] as $zero) {
+            $this->assertSame(['0'], Select::chosenOptions([['0' => 'a', '1' => 'c']], $zero), var_export($zero, true));
+        }
+        foreach ([null, '', ' ', 'a'] as $other) {
+            $this->assertSame([], Select::chosenOptions([['0' => 'a', '1' => 'c']], $other), var_export($other, true));
+            $this->assertSame([], Select::chosenOptions([['0' => 'a', '1' => 'c']], [$other], true), var_export($other, true));
+        }
     }
 
     public function testTheOptionZeroIsChosenByItsValueAndByDefault(): void
