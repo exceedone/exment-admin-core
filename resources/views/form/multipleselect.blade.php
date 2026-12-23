@@ -6,9 +6,10 @@
 
         @include('admin::form.error')
 
+        @php($chosen = \ExmentAdminCore\Admin\Form\Field\Select::chosenOptions([$options], $old, true))
         <select class="form-control {{$class}}" style="width: 100%;" name="{{$name}}[]" multiple="multiple" data-placeholder="{{ $placeholder }}" {!! $attributes !!} >
             @foreach($options as $select => $option)
-                <option value="{{$select}}" {{  in_array($select, (array)$old) ?'selected':'' }}>{{$option}}</option>
+                <option value="{{$select}}" {{ in_array((string)$select, $chosen, true) ?'selected':'' }}>{{$option}}</option>
             @endforeach
         </select>
         <input type="hidden" name="{{$name}}[]" />
