@@ -56,6 +56,7 @@ return [
     'login_successful'      => 'Login successful',
     'choose'                => 'Choose',
     'choose_file'           => 'Select file',
+    'file_not_stored'       => 'The file of ":name" could not be stored, so nothing was saved. Choose the file again and save once more.',
     'choose_image'          => 'Select image',
     'more'                  => 'More',
     'deny'                  => 'Permission denied',

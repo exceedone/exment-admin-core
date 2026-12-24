@@ -56,6 +56,7 @@ return [
     'login_successful'      => 'Inicio de sesión correcto',
     'choose'                => 'Elegir',
     'choose_file'           => 'Elegir archivo',
+    'file_not_stored'       => 'No se guardó nada porque no se pudo almacenar el archivo de «:name». Seleccione el archivo de nuevo y vuelva a guardar.',
     'choose_image'          => 'Elegir imagen',
     'more'                  => 'Más',
     'deny'                  => 'Permiso denegado',

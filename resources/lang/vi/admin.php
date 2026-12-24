@@ -56,6 +56,7 @@ return [
     'login_successful'      => 'Đăng nhập thành công',
     'choose'                => 'Chọn',
     'choose_file'           => 'Chọn tệp',
+    'file_not_stored'       => 'Chưa lưu gì vì không thể lưu trữ tệp của ":name". Vui lòng chọn lại tệp và lưu lại.',
     'choose_image'          => 'Chọn hình ảnh',
     'more'                  => 'Thêm',
     'deny'                  => 'Không có quyền',

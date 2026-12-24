@@ -56,6 +56,7 @@ return [
     'login_successful'      => 'Anmeldung erfolgreich',
     'choose'                => 'Auswählen',
     'choose_file'           => 'Datei auswählen',
+    'file_not_stored'       => 'Es wurde nichts gespeichert, weil die Datei von „:name“ nicht abgelegt werden konnte. Wählen Sie die Datei erneut aus und speichern Sie noch einmal.',
     'choose_image'          => 'Bild auswählen',
     'more'                  => 'Mehr',
     'deny'                  => 'Zugriff verweigert',

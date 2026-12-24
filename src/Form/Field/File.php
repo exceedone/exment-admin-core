@@ -4,6 +4,7 @@ namespace ExmentAdminCore\Admin\Form\Field;
 
 use ExmentAdminCore\Admin\Form\Field;
 use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 use Closure;
 
@@ -153,17 +154,14 @@ class File extends Field
             return null;
         }
 
-        $this->renameIfExists($file);
+        $path = $this->upload($file);
 
-        $path = null;
-
-        if (!is_null($this->storagePermission)) {
-            $path = $this->storage->putFileAs($this->getDirectory(), $file, $this->name, $this->storagePermission);
-        } else {
-            $path = $this->storage->putFileAs($this->getDirectory(), $file, $this->name);
-        }
-
-        $this->destroy();
+        // The original goes when the record is saved. If the save is taken back (the storage refuses the file of
+        // another field, for one), the record still has it.
+        $field = clone $this;
+        DB::afterCommit(function () use ($field) {
+            $field->destroy();
+        });
 
         return $path;
     }
