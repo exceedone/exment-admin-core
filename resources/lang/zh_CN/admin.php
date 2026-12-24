@@ -56,6 +56,7 @@ return [
     'login_successful'      => '登录成功 !',
     'choose'                => '选择',
     'choose_file'           => '选择文件',
+    'file_not_stored'       => '无法存储“:name”的文件，因此没有保存。请重新选择文件后再次保存。',
     'choose_image'          => '选择图片',
     'more'                  => '更多',
     'deny'                  => '无权访问',

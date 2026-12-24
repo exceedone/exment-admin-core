@@ -56,6 +56,7 @@ return [
     'login_successful'      => '로그인 성공',
     'choose'                => '선택',
     'choose_file'           => '파일 선택',
+    'file_not_stored'       => '":name"의 파일을 보관할 수 없어 저장하지 않았습니다. 파일을 다시 선택한 후 저장해 주십시오.',
     'choose_image'          => '이미지 선택',
     'more'                  => '더 보기',
     'deny'                  => '권한 거부',
