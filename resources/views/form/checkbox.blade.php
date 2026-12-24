@@ -15,12 +15,13 @@
 
         @include('admin::form.error')
 
+        @php($chosen = \ExmentAdminCore\Admin\Form\Field\Select::chosenOptions([$options], $old, true))
         @foreach($options as $option => $label)
 
             {!! $inline ? '<span class="icheck">' : '<div class="checkbox icheck">' !!}
 
                 <label @if($inline)class="checkbox-inline"@endif>
-                    <input type="checkbox" name="{{$name}}[]" value="{{$option}}" class="{{$class}}" {{ in_array($option, (array)$old) || ($value === null && in_array($label, $checked)) ?'checked':'' }} {!! $attributes !!} />&nbsp;{{$label}}&nbsp;&nbsp;
+                    <input type="checkbox" name="{{$name}}[]" value="{{$option}}" class="{{$class}}" {{ in_array((string)$option, $chosen, true) || ($value === null && in_array($label, $checked)) ?'checked':'' }} {!! $attributes !!} />&nbsp;{{$label}}&nbsp;&nbsp;
                 </label>
 
             {!! $inline ? '</span>' :  '</div>' !!}
