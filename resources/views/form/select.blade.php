@@ -8,6 +8,7 @@
 
         <input type="hidden" name="{{$name}}"/>
 
+        @php($chosen = \ExmentAdminCore\Admin\Form\Field\Select::chosenOptions($groups ? array_column($groups, 'options') : [$options], $old))
         <select class="form-control {{$class}}" style="width: 100%;" name="{{$name}}" {!! $attributes !!} >
             @if($groups)
                 @if($addEmpty)
@@ -16,7 +17,7 @@
                 @foreach($groups as $group)
                     <optgroup label="{{ $group['label'] }}">
                         @foreach($group['options'] as $select => $option)
-                            <option value="{{$select}}" {{ $select == $old ?'selected':'' }}>{{$option}}</option>
+                            <option value="{{$select}}" {{ in_array((string)$select, $chosen, true) ?'selected':'' }}>{{$option}}</option>
                         @endforeach
                     </optgroup>
                 @endforeach
@@ -25,7 +26,7 @@
                     <option value=""></option>
                 @endif
                 @foreach($options as $select => $option)
-                    <option value="{{$select}}" {{ $select == $old ?'selected':'' }}>{{$option}}</option>
+                    <option value="{{$select}}" {{ in_array((string)$select, $chosen, true) ?'selected':'' }}>{{$option}}</option>
                 @endforeach
             @endif
         </select>

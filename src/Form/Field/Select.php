@@ -632,6 +632,60 @@ EOT;
     }
 
     /**
+     * The keys of the options a value chooses, as text.
+     *
+     * The keys are compared as text: an empty value is not the option "0", and "01" is not "1". Only a number
+     * that is none of the options itself ("1", with the option "01": a spreadsheet drops the zero) still chooses
+     * the option that is the same number, or the value would be lost when the form is saved.
+     *
+     * @param iterable<iterable<mixed>> $groups the options, by group (one group, if there are none)
+     * @param mixed $value the value of the field
+     * @param bool $several if true, the value is a list
+     *
+     * @return array<string>
+     */
+    public static function chosenOptions(iterable $groups, $value, bool $several = false): array
+    {
+        $keys = [];
+        foreach ($groups as $options) {
+            foreach ($options as $key => $label) {
+                $keys[(string) $key] = true;
+            }
+        }
+
+        if ($several) {
+            $value = $value instanceof Arrayable ? $value->toArray() : (array) $value;
+        } else {
+            $value = [$value];
+        }
+
+        $chosen = [];
+        foreach ($value as $v) {
+            if (is_bool($v)) {
+                $v = $v ? '1' : '0';
+            } elseif (!is_null($v) && !is_scalar($v) && !$v instanceof \Stringable) {
+                continue;
+            }
+            $v = (string) $v;
+
+            if (array_key_exists($v, $keys)) {
+                $chosen[] = $v;
+                continue;
+            }
+            if (!is_numeric($v)) {
+                continue;
+            }
+            foreach ($keys as $key => $true) {
+                if (is_numeric($key) && $key == $v) {
+                    $chosen[] = (string) $key;
+                }
+            }
+        }
+
+        return $chosen;
+    }
+
+    /**
      * {@inheritdoc}
      * @return string
      */
