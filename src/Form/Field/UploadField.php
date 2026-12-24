@@ -5,6 +5,7 @@ namespace ExmentAdminCore\Admin\Form\Field;
 use ExmentAdminCore\Admin\Form;
 use Illuminate\Filesystem\FilesystemAdapter;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Validation\ValidationException;
 use Symfony\Component\HttpFoundation\File\UploadedFile;
 
 trait UploadField
@@ -465,21 +466,32 @@ trait UploadField
     }
 
     /**
-     * Upload file and delete original file.
+     * Upload file.
      *
      * @param UploadedFile $file
      *
-     * @return mixed
+     * @return string the path of the file
+     *
+     * @throws ValidationException if the storage did not take the file
      */
     protected function upload(UploadedFile $file)
     {
         $this->renameIfExists($file);
 
         if (!is_null($this->storagePermission)) {
-            return $this->storage->putFileAs($this->getDirectory(), $file, $this->name, $this->storagePermission);
+            $path = $this->storage->putFileAs($this->getDirectory(), $file, $this->name, $this->storagePermission);
+        } else {
+            $path = $this->storage->putFileAs($this->getDirectory(), $file, $this->name);
         }
 
-        return $this->storage->putFileAs($this->getDirectory(), $file, $this->name);
+        // a disk tells of a failure with false (unless it is set to throw)
+        if ($path === false) {
+            throw ValidationException::withMessages([
+                $this->getErrorKey() => trans('admin.file_not_stored', ['name' => $this->label]),
+            ]);
+        }
+
+        return $path;
     }
 
     /**
